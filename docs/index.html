@@ -138,6 +138,8 @@
     .hero-copy {
       position: relative;
       z-index: 1;
+      width: 100%;
+      min-width: 0;
       max-width: 720px;
     }
 
@@ -259,7 +261,7 @@
 
     .player-details {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       background: var(--cream);
       color: var(--ink);
     }
@@ -270,8 +272,12 @@
       text-align: center;
     }
 
-    .player-details div + div {
+    .player-details div:nth-child(even) {
       border-left: 1px solid #ddd5c2;
+    }
+
+    .player-details div:nth-child(n + 3) {
+      border-top: 1px solid #ddd5c2;
     }
 
     .player-details strong {
@@ -281,6 +287,7 @@
       font-size: 1.35rem;
       line-height: 1;
       text-transform: uppercase;
+      overflow-wrap: anywhere;
     }
 
     .player-details span {
@@ -333,6 +340,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
       padding: 28px;
     }
 
@@ -355,18 +363,46 @@
       font-size: 2.15rem;
       line-height: 1;
       text-transform: uppercase;
+      overflow-wrap: anywhere;
     }
 
-    #highlights {
+    #metrics {
+      background: #ebe4d3;
+    }
+
+    .info-panel {
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid #dcd4c2;
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .info-panel p {
+      color: var(--muted);
+    }
+
+    .info-panel a {
+      color: var(--navy);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    #highlights,
+    #resume,
+    #statement {
       background: var(--navy);
       color: var(--white);
     }
 
-    #highlights .section-heading h2 {
+    #highlights .section-heading h2,
+    #resume .section-heading h2,
+    #statement .section-heading h2 {
       color: var(--white);
     }
 
-    #highlights .section-heading p {
+    #highlights .section-heading p,
+    #resume .section-heading p,
+    #statement .section-heading p {
       color: #bdc7d5;
     }
 
@@ -404,6 +440,64 @@
       margin-top: 8px;
       color: #c4cddd;
       font-size: 0.92rem;
+    }
+
+    .resume-grid,
+    .academic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .resume-card,
+    .academic-card {
+      padding: 28px;
+      border: 1px solid rgba(232, 189, 98, 0.28);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .resume-card h3,
+    .academic-card h3 {
+      color: var(--gold-light);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    .resume-card p,
+    .academic-card p {
+      margin-top: 8px;
+      color: #c4cddd;
+    }
+
+    .profile-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      margin-top: 20px;
+      padding: 0 22px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .profile-link:hover,
+    .profile-link:focus-visible {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .statement-copy {
+      max-width: 760px;
+      color: #e0e6ee;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
     }
 
     #contact {
@@ -500,12 +594,20 @@
       .highlight-grid {
         grid-template-columns: 1fr;
       }
+
+      .resume-grid,
+      .academic-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 680px) {
       .navbar {
-        height: 68px;
-        padding: 0 18px;
+        height: auto;
+        min-height: 68px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 18px;
       }
 
       .brand {
@@ -518,6 +620,9 @@
       }
 
       .navbar ul {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 14px;
       }
 
@@ -531,7 +636,7 @@
       }
 
       h1 {
-        font-size: clamp(3.7rem, 20vw, 5.2rem);
+        font-size: clamp(2.25rem, 11.5vw, 5.2rem);
       }
 
       .subtitle {
@@ -570,6 +675,10 @@
       .stat-box strong {
         font-size: 1.7rem;
       }
+
+      #contact h2 {
+        font-size: clamp(2rem, 9.5vw, 3.5rem);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -593,7 +702,8 @@
 
     <ul>
       <li><a href="#profile">Profile</a></li>
-      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#highlights">Videos</a></li>
+      <li><a href="#resume">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -624,8 +734,20 @@
           <span>Weight</span>
         </div>
         <div>
-          <strong>2028</strong>
-          <span>Class</span>
+          <strong>L / L</strong>
+          <span>Bats / Throws</span>
+        </div>
+        <div>
+          <strong>P / OF</strong>
+          <span>Positions</span>
+        </div>
+        <div>
+          <strong>Walkersville High School</strong>
+          <span>Current School</span>
+        </div>
+        <div>
+          <strong>FSK Post 11</strong>
+          <span>Legion Team</span>
         </div>
       </div>
     </aside>
@@ -640,6 +762,14 @@
 
       <div class="stats">
         <div class="stat-box">
+          <span>School</span>
+          <strong>Walkersville High School</strong>
+        </div>
+        <div class="stat-box">
+          <span>Travel / Club Team</span>
+          <strong>FSK Post 11 Legion</strong>
+        </div>
+        <div class="stat-box">
           <span>Primary Position</span>
           <strong>Pitcher</strong>
         </div>
@@ -647,40 +777,84 @@
           <span>Secondary Position</span>
           <strong>Outfielder</strong>
         </div>
-        <div class="stat-box">
-          <span>Throws / Bats</span>
-          <strong>Left / Left</strong>
-        </div>
-        <div class="stat-box">
-          <span>Graduation</span>
-          <strong>Class of 2028</strong>
-        </div>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <div class="section-heading">
+        <h2>Verified Metrics</h2>
+        <p>Only current, dated measurements belong here.</p>
+      </div>
+      <div class="info-panel">
+        <p>No verified athletic measurements or dates have been provided yet. Pitching velocity, pitch data, hitting metrics, and fielding measurements will be listed here when available.</p>
       </div>
     </section>
 
     <section id="highlights">
       <div class="section-heading">
-        <h2>On the Field</h2>
-        <p>Built around a left-handed arm, athletic range, and a team-first approach.</p>
+        <h2>Videos &amp; Highlights</h2>
+        <p>View Cameron’s player profile and available GameChanger content.</p>
       </div>
 
       <div class="highlight-grid">
         <article class="highlight-card">
-          <span>Pitching</span>
-          <h3>Left-Handed Pitcher</h3>
-          <p>Compete with command and bring a left-handed arm to the mound.</p>
+          <span>GameChanger</span>
+          <h3>Player Profile</h3>
+          <p>Open Cameron’s GameChanger player page for team and player information.</p>
+          <a class="profile-link" href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">View GameChanger Profile</a>
         </article>
         <article class="highlight-card">
-          <span>Defense</span>
-          <h3>Outfield</h3>
-          <p>Use range and athleticism to cover the outfield and track the ball.</p>
+          <span>Coming soon</span>
+          <h3>Highlight Reel</h3>
+          <p>A short highlight video and position-specific footage have not been provided yet.</p>
         </article>
         <article class="highlight-card">
-          <span>Approach</span>
-          <h3>Team First</h3>
-          <p>Focused on preparation, consistency, and earning the next opportunity.</p>
+          <span>Coming soon</span>
+          <h3>Pitching &amp; Fielding</h3>
+          <p>Bullpen, game pitching, and outfield defensive video have not been provided yet.</p>
         </article>
       </div>
+    </section>
+
+    <section id="academics">
+      <div class="section-heading">
+        <h2>Academics</h2>
+        <p>Academic details for recruiting conversations.</p>
+      </div>
+      <div class="academic-grid">
+        <article class="academic-card">
+          <h3>School</h3>
+          <p>Walkersville High School<br>Class of 2028</p>
+        </article>
+        <article class="academic-card">
+          <h3>Academic Information</h3>
+          <p>GPA, test scores, intended major, and academic honors have not been provided.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="section-heading">
+        <h2>Baseball Resume</h2>
+        <p>Teams and verified accomplishments.</p>
+      </div>
+      <div class="resume-grid">
+        <article class="resume-card">
+          <h3>Teams</h3>
+          <p>Walkersville High School<br>FSK Post 11 Legion</p>
+        </article>
+        <article class="resume-card">
+          <h3>Results &amp; Recognition</h3>
+          <p>Tournament results, season statistics, and awards have not been provided.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="statement">
+      <div class="section-heading">
+        <h2>Personal Statement</h2>
+      </div>
+      <p class="statement-copy">I’m a left-handed pitcher and outfielder in the Class of 2028 at Walkersville High School, and I play Legion baseball with FSK Post 11. I’m working toward the opportunity to continue playing baseball at the college level.</p>
     </section>
 
     <section id="contact">
@@ -688,6 +862,7 @@
       <p>For recruiting questions, schedules, or team inquiries.</p>
       <div class="contact-links">
         <a href="mailto:camjw022@gmail.com">Email Cameron</a>
+        <a href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">GameChanger Profile</a>
       </div>
     </section>
   </main>
