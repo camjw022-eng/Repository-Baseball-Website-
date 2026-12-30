@@ -106,6 +106,10 @@
       color: var(--gold-light);
     }
 
+    section[id] {
+      scroll-margin-top: 92px;
+    }
+
     header {
       position: relative;
       min-height: calc(100vh - 76px);
@@ -227,6 +231,12 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.055);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.26);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .player-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 34px 78px rgba(0, 0, 0, 0.32);
     }
 
     .player-visual {
@@ -329,7 +339,9 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
       border: 1px solid #dcd4c2;
       border-radius: 10px;
       background: var(--white);
@@ -342,10 +354,6 @@
       justify-content: center;
       min-width: 0;
       padding: 28px;
-    }
-
-    .stat-box + .stat-box {
-      border-left: 1px solid #dcd4c2;
     }
 
     .stat-box span {
@@ -366,8 +374,136 @@
       overflow-wrap: anywhere;
     }
 
-    #metrics {
+    #stats {
       background: #ebe4d3;
+    }
+
+    #recruit-me,
+    #schedule {
+      background: var(--white);
+    }
+
+    #academics {
+      background: #ebe4d3;
+    }
+
+    .recruit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 20px;
+    }
+
+    .recruit-panel,
+    .recruit-side-card {
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid #dcd4c2;
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .recruit-panel h3,
+    .recruit-side-card h3 {
+      color: var(--navy);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+    }
+
+    .recruit-side-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .recruit-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .recruit-fact {
+      padding: 14px;
+      border: 1px solid #e1dacb;
+      border-radius: 6px;
+      background: var(--white);
+    }
+
+    .recruit-fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .recruit-fact strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--navy);
+      font-size: 0.93rem;
+      overflow-wrap: anywhere;
+    }
+
+    .recruit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .section-action {
+      margin-top: 24px;
+    }
+
+    .recruit-side-card p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .dashboard-group {
+      padding: 22px;
+      border: 1px solid #dcd4c2;
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .dashboard-group h3 {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      color: var(--navy);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee9df;
+      color: var(--ink);
+      font-size: 0.83rem;
+    }
+
+    .metric-row:last-child {
+      border-bottom: 0;
+    }
+
+    .metric-row strong {
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
     }
 
     .info-panel {
@@ -394,13 +530,11 @@
       color: var(--white);
     }
 
-    #highlights .section-heading h2,
     #resume .section-heading h2,
     #statement .section-heading h2 {
       color: var(--white);
     }
 
-    #highlights .section-heading p,
     #resume .section-heading p,
     #statement .section-heading p {
       color: #bdc7d5;
@@ -414,10 +548,18 @@
 
     .highlight-card {
       min-height: 210px;
+      min-width: 0;
       padding: 28px;
       border: 1px solid rgba(232, 189, 98, 0.28);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
+      transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 189, 98, 0.7);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .highlight-card span {
@@ -454,6 +596,62 @@
       background:
         radial-gradient(circle at 82% 20%, rgba(232, 189, 98, 0.22), transparent 36%),
         linear-gradient(135deg, #183657, #0b1b32);
+    }
+
+    .video-frame {
+      position: relative;
+      display: grid;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      overflow: hidden;
+      margin: -1px -1px 22px;
+      width: calc(100% + 2px);
+      border-radius: 8px 8px 0 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(232, 189, 98, 0.18), transparent 34%),
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.035) 40px 41px),
+        linear-gradient(135deg, #183657, #0b1b32);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 16px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .video-placeholder span:first-child {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(243, 214, 139, 0.6);
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+
+    .video-placeholder span:last-child {
+      color: #d3dae4;
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .video-card h3 {
+      margin-top: 0;
     }
 
     .social-preview.instagram {
@@ -495,24 +693,42 @@
       gap: 18px;
     }
 
-    .resume-card,
     .academic-card {
+      padding: 28px;
+      border: 1px solid #dcd4c2;
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .academic-card h3 {
+      color: var(--navy);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    .academic-card p {
+      margin-top: 8px;
+      color: var(--ink);
+    }
+
+    .resume-card {
       padding: 28px;
       border: 1px solid rgba(232, 189, 98, 0.28);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
     }
 
-    .resume-card h3,
-    .academic-card h3 {
+    .resume-card h3 {
       color: var(--gold-light);
       font-family: "Barlow Condensed", sans-serif;
       font-size: 1.4rem;
       text-transform: uppercase;
     }
 
-    .resume-card p,
-    .academic-card p {
+    .resume-card p {
       margin-top: 8px;
       color: #c4cddd;
     }
@@ -544,6 +760,41 @@
       max-width: 760px;
       color: #e0e6ee;
       font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .schedule-field {
+      padding: 16px;
+      border: 1px solid #e1dacb;
+      border-radius: 6px;
+      background: var(--cream);
+    }
+
+    .schedule-field span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .schedule-field strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--navy);
+      font-size: 0.88rem;
+    }
+
+    .schedule-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     #contact {
@@ -595,6 +846,16 @@
       transform: translateY(-2px);
     }
 
+    .contact-links a.primary {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .contact-links a.primary:hover,
+    .contact-links a.primary:focus-visible {
+      background: var(--gold-light);
+    }
+
     footer {
       padding: 24px;
       background: var(--navy);
@@ -604,6 +865,22 @@
     }
 
     @media (max-width: 900px) {
+      .navbar {
+        height: auto;
+        min-height: 76px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 24px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+      }
+
       header {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -628,13 +905,12 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .stat-box:nth-child(3) {
-        border-left: 0;
-        border-top: 1px solid #dcd4c2;
+      .recruit-grid {
+        grid-template-columns: 1fr;
       }
 
-      .stat-box:nth-child(4) {
-        border-top: 1px solid #dcd4c2;
+      .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .highlight-grid {
@@ -644,6 +920,10 @@
       .resume-grid,
       .academic-grid {
         grid-template-columns: 1fr;
+      }
+
+      .schedule-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -717,10 +997,6 @@
         margin-top: 14px;
       }
 
-      .stats {
-        grid-template-columns: 1fr 1fr;
-      }
-
       .stat-box {
         min-height: 125px;
         padding: 18px 12px;
@@ -732,6 +1008,14 @@
 
       #contact h2 {
         font-size: clamp(2rem, 9.5vw, 3.5rem);
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .recruit-facts {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -757,7 +1041,9 @@
     <ul>
       <li><a href="#profile">Profile</a></li>
       <li><a href="#highlights">Videos</a></li>
+      <li><a href="#stats">Stats</a></li>
       <li><a href="#resume">Resume</a></li>
+      <li><a href="#recruit-me">Recruit Me</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -769,7 +1055,7 @@
       <p class="subtitle">Pitcher &amp; Outfielder • Left-Handed Athlete</p>
 
       <div class="hero-actions">
-        <a class="btn" href="mailto:camjw022@gmail.com">Recruit Me</a>
+        <a class="btn" href="#recruit-me">Recruit Me</a>
         <a class="btn secondary" href="#profile">View Profile</a>
       </div>
     </div>
@@ -834,62 +1120,125 @@
       </div>
     </section>
 
-    <section id="metrics">
+    <section id="recruit-me">
       <div class="section-heading">
-        <h2>Verified Metrics</h2>
-        <p>Only current, dated measurements belong here.</p>
+        <h2>Recruit Cameron</h2>
+        <p>Player details, academics, and recruiting information at a glance.</p>
       </div>
-      <div class="info-panel">
-        <p>No verified athletic measurements or dates have been provided yet. Pitching velocity, pitch data, hitting metrics, and fielding measurements will be listed here when available.</p>
+
+      <div class="recruit-grid">
+        <article class="recruit-panel">
+          <h3>Player Information</h3>
+          <div class="recruit-facts">
+            <div class="recruit-fact"><span>Name</span><strong>Cameron Whittington</strong></div>
+            <div class="recruit-fact"><span>Graduation Year</span><strong>2028</strong></div>
+            <div class="recruit-fact"><span>High School</span><strong>Walkersville High School</strong></div>
+            <div class="recruit-fact"><span>Team</span><strong>FSK Post 11 Legion</strong></div>
+            <div class="recruit-fact"><span>Primary Position</span><strong>Left-Handed Pitcher</strong></div>
+            <div class="recruit-fact"><span>Secondary Position</span><strong>Outfielder</strong></div>
+            <div class="recruit-fact"><span>Height / Weight</span><strong>5'8" / 155 lbs</strong></div>
+            <div class="recruit-fact"><span>Bats / Throws</span><strong>Left / Left</strong></div>
+            <div class="recruit-fact"><span>Location</span><strong>Frederick, Maryland</strong></div>
+          </div>
+          <div class="recruit-actions">
+            <a class="btn" href="mailto:camjw022@gmail.com">Email Cameron</a>
+            <a class="btn secondary" href="#highlights">View Highlights</a>
+          </div>
+        </article>
+
+        <div class="recruit-side-stack">
+          <article class="recruit-side-card">
+            <h3>Featured Recruiting Video</h3>
+            <div class="video-frame" data-youtube-id="" data-video-title="Cameron Whittington recruiting highlights">
+              <div class="video-placeholder">
+                <span aria-hidden="true">▶</span>
+                <span>Recruiting highlight video not available yet</span>
+              </div>
+            </div>
+            <p>Add a public YouTube video ID when a recruiting highlight is ready to share.</p>
+          </article>
+          <article class="recruit-side-card">
+            <h3>Academic Information</h3>
+            <p>Walkersville High School • Class of 2028</p>
+            <p>GPA, test scores, intended major, and academic honors have not been provided.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="section-heading">
+        <h2>Baseball Statistics</h2>
+        <p>Only verified numbers are shown. Unreported measurements are marked Not Available.</p>
+      </div>
+
+      <div class="dashboard">
+        <article class="dashboard-group">
+          <h3>Pitching</h3>
+          <div class="metric-row"><span>Fastball Velocity</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Top Velocity</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>ERA</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Strikeouts</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Innings Pitched</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>WHIP</span><strong>Not Available</strong></div>
+        </article>
+        <article class="dashboard-group">
+          <h3>Hitting</h3>
+          <div class="metric-row"><span>Batting Average</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>On-Base Percentage</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Slugging Percentage</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Exit Velocity</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>RBIs</span><strong>Not Available</strong></div>
+        </article>
+        <article class="dashboard-group">
+          <h3>Athletic</h3>
+          <div class="metric-row"><span>60-Yard Dash</span><strong>Not Available</strong></div>
+          <div class="metric-row"><span>Outfield Throwing Velocity</span><strong>Not Available</strong></div>
+        </article>
       </div>
     </section>
 
     <section id="highlights">
       <div class="section-heading">
         <h2>Videos &amp; Highlights</h2>
-        <p>Open Cameron’s profiles to view any clips posted there. Direct video posts can be embedded when their links are available.</p>
+        <p>Position-specific video placeholders are ready for public YouTube highlights. Existing social and GameChanger profiles remain linked below.</p>
       </div>
 
       <div class="highlight-grid">
-        <article class="highlight-card">
-          <div class="social-preview" aria-hidden="true">
-            <strong>GameChanger</strong>
-            <span>GC</span>
+        <article class="highlight-card video-card">
+          <div class="video-frame" data-youtube-id="" data-video-title="Pitching Highlights">
+            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Pitching video not available yet</span></div>
           </div>
-          <span>GameChanger</span>
-          <h3>Player Profile</h3>
-          <p>Open Cameron’s GameChanger player page for team and player information.</p>
-          <a class="profile-link" href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">View GameChanger Profile</a>
+          <h3>Pitching Highlights</h3>
+          <p>Game and mound clips will appear here when available.</p>
         </article>
-        <article class="highlight-card">
-          <div class="social-preview instagram" aria-hidden="true">
-            <strong>Instagram</strong>
-            <span>IG</span>
+        <article class="highlight-card video-card">
+          <div class="video-frame" data-youtube-id="" data-video-title="Hitting Highlights">
+            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Hitting video not available yet</span></div>
           </div>
-          <span>Profile preview</span>
-          <h3>@cj_ww21</h3>
-          <p>Visit Cameron’s Instagram to view reels and baseball clips. No specific video post link has been supplied to embed here.</p>
-          <a class="profile-link" href="https://instagram.com/cj_ww21/" target="_blank" rel="noopener noreferrer">Open Instagram</a>
+          <h3>Hitting Highlights</h3>
+          <p>Batting practice and game at-bats will appear here when available.</p>
         </article>
-        <article class="highlight-card">
-          <div class="social-preview" aria-hidden="true">
-            <strong>X / Twitter</strong>
-            <span>𝕏</span>
+        <article class="highlight-card video-card">
+          <div class="video-frame" data-youtube-id="" data-video-title="Outfield Highlights">
+            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Outfield video not available yet</span></div>
           </div>
-          <span>Profile preview</span>
-          <h3>@theycallcam</h3>
-          <p>Visit Cameron’s X profile to view posts and any shared baseball videos. No specific video post link has been supplied to embed here.</p>
-          <a class="profile-link" href="https://x.com/theycallcam" target="_blank" rel="noopener noreferrer">Open X Profile</a>
+          <h3>Outfield Highlights</h3>
+          <p>Defensive reps and outfield throws will appear here when available.</p>
         </article>
-        <article class="highlight-card">
-          <div class="social-preview" aria-hidden="true">
-            <strong>Highlight Reel</strong>
-            <span>▶</span>
+        <article class="highlight-card video-card">
+          <div class="video-frame" data-youtube-id="" data-video-title="Bullpen Sessions">
+            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Bullpen video not available yet</span></div>
           </div>
-          <span>Coming soon</span>
-          <h3>Featured Videos</h3>
-          <p>A short highlight reel, bullpen session, and game clips can be featured here once direct public video links are available.</p>
+          <h3>Bullpen Sessions</h3>
+          <p>Pitching session footage will appear here when available.</p>
         </article>
+      </div>
+
+      <div class="contact-links section-action">
+        <a href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">GameChanger</a>
+        <a href="https://instagram.com/cj_ww21/" target="_blank" rel="noopener noreferrer">Instagram @cj_ww21</a>
+        <a href="https://x.com/theycallcam" target="_blank" rel="noopener noreferrer">X @theycallcam</a>
       </div>
     </section>
 
@@ -910,6 +1259,24 @@
       </div>
     </section>
 
+    <section id="schedule">
+      <div class="section-heading">
+        <h2>Watch Cameron Play</h2>
+        <p>Upcoming game details will be posted here when confirmed.</p>
+      </div>
+      <div class="info-panel">
+        <div class="schedule-grid">
+          <div class="schedule-field"><span>Game Date</span><strong>Not Available</strong></div>
+          <div class="schedule-field"><span>Opponent</span><strong>Not Available</strong></div>
+          <div class="schedule-field"><span>Tournament</span><strong>Not Available</strong></div>
+          <div class="schedule-field"><span>Location</span><strong>Not Available</strong></div>
+          <div class="schedule-field"><span>Game Time</span><strong>Not Available</strong></div>
+        </div>
+        <p class="schedule-note">No upcoming games have been provided yet. Check GameChanger for team schedule updates.</p>
+        <a class="btn section-action" href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">View Full Schedule</a>
+      </div>
+    </section>
+
     <section id="resume">
       <div class="section-heading">
         <h2>Baseball Resume</h2>
@@ -925,6 +1292,7 @@
           <p>Tournament results, season statistics, and awards have not been provided.</p>
         </article>
       </div>
+      <a class="btn section-action" href="cameron-whittington-recruiting-resume.pdf" download>Download Recruiting Resume</a>
     </section>
 
     <section id="statement">
@@ -938,7 +1306,7 @@
       <h2>Start the Conversation</h2>
       <p>For recruiting questions, schedules, or team inquiries.</p>
       <div class="contact-links">
-        <a href="mailto:camjw022@gmail.com">Email Cameron</a>
+        <a class="primary" href="mailto:camjw022@gmail.com">Email Cameron</a>
         <a href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">GameChanger Profile</a>
         <a href="https://x.com/theycallcam" target="_blank" rel="noopener noreferrer">X @theycallcam</a>
         <a href="https://instagram.com/cj_ww21" target="_blank" rel="noopener noreferrer">Instagram @cj_ww21</a>
@@ -949,5 +1317,19 @@
   <footer>
     &copy; 2026 Cameron Whittington. All rights reserved.
   </footer>
+  <script>
+    document.querySelectorAll(".video-frame[data-youtube-id]").forEach((frame) => {
+      const videoId = frame.dataset.youtubeId.trim();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+
+      const video = document.createElement("iframe");
+      video.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+      video.title = frame.dataset.videoTitle || "Cameron Whittington baseball video";
+      video.loading = "lazy";
+      video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      video.allowFullscreen = true;
+      frame.replaceChildren(video);
+    });
+  </script>
 </body>
 </html>
