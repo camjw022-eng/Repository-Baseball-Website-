@@ -408,7 +408,7 @@
 
     .highlight-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -440,6 +440,52 @@
       margin-top: 8px;
       color: #c4cddd;
       font-size: 0.92rem;
+    }
+
+    .social-preview {
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: -1px -1px 22px;
+      padding: 22px;
+      border-radius: 8px 8px 0 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(232, 189, 98, 0.22), transparent 36%),
+        linear-gradient(135deg, #183657, #0b1b32);
+    }
+
+    .social-preview.instagram {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(233, 104, 128, 0.3), transparent 36%),
+        linear-gradient(135deg, #55314f, #172644);
+    }
+
+    .social-preview strong {
+      color: var(--white);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .social-preview span {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      place-items: center;
+      border: 1px solid rgba(243, 214, 139, 0.65);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .highlight-card > .profile-link {
+      margin-top: 18px;
     }
 
     .resume-grid,
@@ -793,25 +839,48 @@
     <section id="highlights">
       <div class="section-heading">
         <h2>Videos &amp; Highlights</h2>
-        <p>View Cameron’s player profile and available GameChanger content.</p>
+        <p>Open Cameron’s profiles to view any clips posted there. Direct video posts can be embedded when their links are available.</p>
       </div>
 
       <div class="highlight-grid">
         <article class="highlight-card">
+          <div class="social-preview" aria-hidden="true">
+            <strong>GameChanger</strong>
+            <span>GC</span>
+          </div>
           <span>GameChanger</span>
           <h3>Player Profile</h3>
           <p>Open Cameron’s GameChanger player page for team and player information.</p>
           <a class="profile-link" href="https://web.gc.com/teams/UpDWZUar6BQY/players/2ca36a8f-deab-4853-a8e4-944dd50d2f45" target="_blank" rel="noopener noreferrer">View GameChanger Profile</a>
         </article>
         <article class="highlight-card">
-          <span>Coming soon</span>
-          <h3>Highlight Reel</h3>
-          <p>A short highlight video and position-specific footage have not been provided yet.</p>
+          <div class="social-preview instagram" aria-hidden="true">
+            <strong>Instagram</strong>
+            <span>IG</span>
+          </div>
+          <span>Profile preview</span>
+          <h3>@cj_ww21</h3>
+          <p>Visit Cameron’s Instagram to view reels and baseball clips. No specific video post link has been supplied to embed here.</p>
+          <a class="profile-link" href="https://instagram.com/cj_ww21/" target="_blank" rel="noopener noreferrer">Open Instagram</a>
         </article>
         <article class="highlight-card">
+          <div class="social-preview" aria-hidden="true">
+            <strong>X / Twitter</strong>
+            <span>𝕏</span>
+          </div>
+          <span>Profile preview</span>
+          <h3>@theycallcam</h3>
+          <p>Visit Cameron’s X profile to view posts and any shared baseball videos. No specific video post link has been supplied to embed here.</p>
+          <a class="profile-link" href="https://x.com/theycallcam" target="_blank" rel="noopener noreferrer">Open X Profile</a>
+        </article>
+        <article class="highlight-card">
+          <div class="social-preview" aria-hidden="true">
+            <strong>Highlight Reel</strong>
+            <span>▶</span>
+          </div>
           <span>Coming soon</span>
-          <h3>Pitching &amp; Fielding</h3>
-          <p>Bullpen, game pitching, and outfield defensive video have not been provided yet.</p>
+          <h3>Featured Videos</h3>
+          <p>A short highlight reel, bullpen session, and game clips can be featured here once direct public video links are available.</p>
         </article>
       </div>
     </section>
