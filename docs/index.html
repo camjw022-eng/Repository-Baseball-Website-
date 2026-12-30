@@ -695,6 +695,15 @@
       border: 0;
     }
 
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #06111f;
+    }
+
     .video-placeholder {
       display: grid;
       justify-items: center;
@@ -1305,11 +1314,14 @@
           <p>Game and mound clips will appear here when available.</p>
         </article>
         <article class="highlight-card video-card">
-          <div class="video-frame" data-youtube-id="" data-video-title="Hitting Highlights">
-            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Hitting video not available yet</span></div>
+          <div class="video-frame">
+            <video controls preload="metadata" playsinline aria-label="Cameron Whittington hits a double to left field">
+              <source src="videos/cameron-whittington-left-field-double.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
           </div>
           <h3>Hitting Highlights</h3>
-          <p>Batting practice and game at-bats will appear here when available.</p>
+          <p>Double to left field.</p>
         </article>
         <article class="highlight-card video-card">
           <div class="video-frame" data-youtube-id="" data-video-title="Outfield Highlights">
