@@ -638,7 +638,7 @@
       }
 
       .highlight-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .resume-grid,
@@ -695,6 +695,14 @@
 
       .player-visual {
         height: 220px;
+      }
+
+      .social-preview {
+        padding: 14px;
+      }
+
+      .social-preview strong {
+        font-size: 1.25rem;
       }
 
       section {
