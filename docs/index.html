@@ -106,6 +106,14 @@
       color: var(--gold-light);
     }
 
+    .navbar .track-nav {
+      padding: 8px 11px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+
     section[id] {
       scroll-margin-top: 92px;
     }
@@ -815,6 +823,49 @@
       color: #c4cddd;
     }
 
+    .team-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      list-style: none;
+    }
+
+    .team-list li {
+      padding: 11px 14px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 255, 255, 0.055);
+      color: #e1e7ef;
+    }
+
+    #track-field {
+      background: var(--cream);
+    }
+
+    .track-profile-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px solid #dcd4c2;
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 16px 38px rgba(8, 23, 45, 0.07);
+    }
+
+    .track-profile-card h3 {
+      color: var(--navy);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+    }
+
+    .track-profile-card p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
     .profile-link {
       display: inline-flex;
       min-height: 48px;
@@ -991,6 +1042,11 @@
         grid-template-columns: 1fr;
       }
 
+      .track-profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .dashboard {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1129,6 +1185,7 @@
       <li><a href="#highlights">Videos</a></li>
       <li><a href="#stats">Stats</a></li>
       <li><a href="#resume">Resume</a></li>
+      <li><a class="track-nav" href="#track-field">Track &amp; Field</a></li>
       <li><a href="#recruit-me">Recruit Me</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -1144,6 +1201,7 @@
       <div class="hero-actions">
         <a class="btn" href="#recruit-me">Recruit Me</a>
         <a class="btn secondary" href="#profile">View Profile</a>
+        <a class="btn secondary" href="#track-field">Track &amp; Field</a>
       </div>
     </div>
 
@@ -1390,13 +1448,18 @@
 
     <section id="resume">
       <div class="section-heading">
-        <h2>Baseball Resume</h2>
-        <p>Teams and verified accomplishments.</p>
+        <h2>Baseball Teams &amp; Experience</h2>
+        <p>Teams Cameron has played for and verified recognition.</p>
       </div>
       <div class="resume-grid">
         <article class="resume-card">
-          <h3>Teams</h3>
-          <p>Walkersville High School<br>FSK Post 11 Legion<br>In The Dirt Baseball 15U<br>Maryland Baseball Club 17U</p>
+          <h3>Teams Played For</h3>
+          <ul class="team-list">
+            <li>Walkersville High School</li>
+            <li>FSK Post 11 Legion</li>
+            <li>In The Dirt Baseball 15U</li>
+            <li>Maryland Baseball Club 17U</li>
+          </ul>
         </article>
         <article class="resume-card">
           <h3>Recognition</h3>
@@ -1404,6 +1467,20 @@
         </article>
       </div>
       <a class="btn section-action" href="cameron-whittington-recruiting-resume.pdf" download>Download Recruiting Resume</a>
+    </section>
+
+    <section id="track-field">
+      <div class="section-heading">
+        <h2>Dual-Sport Athlete</h2>
+        <p>Baseball and track &amp; field athlete • Class of 2028</p>
+      </div>
+      <article class="track-profile-card">
+        <div>
+          <h3>Track &amp; Field Profile</h3>
+          <p>View Cameron’s track and field profile, results, and event history on Athletic.net.</p>
+        </div>
+        <a class="btn" href="https://www.athletic.net/athlete/30044876/track-and-field/all" target="_blank" rel="noopener noreferrer">View Athletic.net Profile</a>
+      </article>
     </section>
 
     <section id="statement">
