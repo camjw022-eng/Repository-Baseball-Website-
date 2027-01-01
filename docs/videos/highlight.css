@@ -35,7 +35,7 @@ main {
 }
 
 .page-header {
-  padding: 30px 0 42px;
+  padding: 34px 0 46px;
   border-bottom: 1px solid rgba(232, 189, 98, 0.25);
 }
 
@@ -44,6 +44,12 @@ main {
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--white);
 }
 
 h1,
@@ -56,6 +62,16 @@ h1 {
   margin: 28px 0 8px;
   font-size: clamp(2.5rem, 7vw, 4.5rem);
   line-height: 1;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--gold);
 }
 
 .intro {
@@ -73,19 +89,22 @@ h1 {
 .category-nav a {
   padding: 8px 13px;
   border: 1px solid rgba(232, 189, 98, 0.35);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background 180ms ease;
 }
 
 .category-nav a[aria-current="page"],
 .category-nav a:hover,
 .category-nav a:focus-visible {
   border-color: var(--gold);
+  background: rgba(232, 189, 98, 0.08);
   color: var(--gold-light);
+  transform: translateY(-2px);
 }
 
 main {
@@ -95,23 +114,36 @@ main {
 .video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .video-card {
   min-width: 0;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid rgba(232, 189, 98, 0.25);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 189, 98, 0.65);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
 }
 
 .video-card video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 4px;
+  border-radius: 6px;
   background: #030b16;
+}
+
+.video-card video:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
 }
 
 .video-card h2 {
@@ -139,4 +171,40 @@ footer {
 a:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .page-header,
+  main,
+  footer {
+    width: min(100% - 32px, 1080px);
+  }
+
+  .page-header {
+    padding: 24px 0 32px;
+  }
+
+  main {
+    padding: 28px 0 40px;
+  }
+
+  .video-grid {
+    gap: 16px;
+  }
+
+  .video-card {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
