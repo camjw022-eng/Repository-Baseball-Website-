@@ -628,12 +628,17 @@
     }
 
     .highlight-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       min-height: 210px;
       min-width: 0;
       padding: 28px;
       border: 1px solid rgba(232, 189, 98, 0.28);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.035);
+      color: inherit;
+      text-decoration: none;
       transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
     }
 
@@ -663,6 +668,15 @@
       margin-top: 8px;
       color: #c4cddd;
       font-size: 0.92rem;
+    }
+
+    .highlight-card .highlight-card-action {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
     }
 
     .social-preview {
@@ -1367,41 +1381,34 @@
     <section id="highlights">
       <div class="section-heading">
         <h2>Videos &amp; Highlights</h2>
-        <p>Position-specific video placeholders are ready for public YouTube highlights. Existing social and GameChanger profiles remain linked below.</p>
+        <p>Choose a category to browse all videos in that highlight section.</p>
       </div>
 
       <div class="highlight-grid">
-        <article class="highlight-card video-card">
-          <div class="video-frame" data-youtube-id="" data-video-title="Pitching Highlights">
-            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Pitching video not available yet</span></div>
-          </div>
+        <a class="highlight-card video-card" href="videos/pitching/">
+          <span>Pitching</span>
           <h3>Pitching Highlights</h3>
-          <p>Game and mound clips will appear here when available.</p>
-        </article>
-        <article class="highlight-card video-card">
-          <div class="video-frame">
-            <video controls preload="metadata" playsinline aria-label="Cameron Whittington hits a double to left field">
-              <source src="videos/hitting/cameron-whittington-left-field-double.mp4" type="video/mp4">
-              Your browser does not support embedded video.
-            </video>
-          </div>
+          <p>Browse game pitching and mound clips.</p>
+          <span class="highlight-card-action">Open video library</span>
+        </a>
+        <a class="highlight-card video-card" href="videos/hitting/">
+          <span>Hitting</span>
           <h3>Hitting Highlights</h3>
-          <p>Double to left field.</p>
-        </article>
-        <article class="highlight-card video-card">
-          <div class="video-frame" data-youtube-id="" data-video-title="Outfield Highlights">
-            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Outfield video not available yet</span></div>
-          </div>
+          <p>Browse all three batting and game clips.</p>
+          <span class="highlight-card-action">Open video library</span>
+        </a>
+        <a class="highlight-card video-card" href="videos/outfield/">
+          <span>Outfield</span>
           <h3>Outfield Highlights</h3>
-          <p>Defensive reps and outfield throws will appear here when available.</p>
-        </article>
-        <article class="highlight-card video-card">
-          <div class="video-frame" data-youtube-id="" data-video-title="Bullpen Sessions">
-            <div class="video-placeholder"><span aria-hidden="true">▶</span><span>Bullpen video not available yet</span></div>
-          </div>
+          <p>Browse defensive reps and outfield throws.</p>
+          <span class="highlight-card-action">Open video library</span>
+        </a>
+        <a class="highlight-card video-card" href="videos/bullpen/">
+          <span>Bullpen</span>
           <h3>Bullpen Sessions</h3>
-          <p>Pitching session footage will appear here when available.</p>
-        </article>
+          <p>Browse bullpen and pitching practice footage.</p>
+          <span class="highlight-card-action">Open video library</span>
+        </a>
       </div>
 
       <div class="contact-links section-action">
